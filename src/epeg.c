@@ -32,6 +32,7 @@ static const JOCTET fake_EOI[2] = { 0xFF, JPEG_EOI };
  * 
  * See also: epeg_memory_open(), epeg_close()
  */
+
 EAPI Epeg_Image *
 epeg_file_open(const char *file)
 {
@@ -640,6 +641,15 @@ epeg_comment_set(Epeg_Image *im, const char *comment)
  * The default quality is 75.
  * 
  */
+void epeg_set_optimize(Epeg_Image *im, int onoff) {
+    im->out.optimize = onoff ? 1 : 0;
+}
+
+void epeg_set_arithmetic(Epeg_Image *im, int onoff) {
+    im->out.arithmetic = onoff ? 1 : 0;
+}
+
+
 EAPI void
 epeg_quality_set(Epeg_Image *im, int quality)
 {
@@ -1159,6 +1169,9 @@ _epeg_encode(Epeg_Image *im)
      }
 
    jpeg_create_compress(&(im->out.jinfo));
+   im->out.jinfo.optimize_coding = im->out.optimize;
+   im->out.jinfo.arith_code = im->out.arithmetic;
+
    if (im->out.f)
      jpeg_stdio_dest(&(im->out.jinfo), im->out.f);
    else

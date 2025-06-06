@@ -64,6 +64,9 @@ struct _Epeg_Image
       struct jpeg_compress_struct  jinfo;
       int                          quality;
       char                         thumbnail_info : 1;
+
+      int optimize;
+      int arithmetic;
    } out;
 };
 

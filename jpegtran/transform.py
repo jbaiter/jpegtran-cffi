@@ -76,6 +76,7 @@ class JPEGImage(object):
             raise ValueError("Orientation value must be between 1 and 8")
         lib.Exif(self.data).orientation = value
 
+
     def exif_autotransform(self):
         """ Automatically transform the image according to its EXIF orientation
         tag.
@@ -121,6 +122,17 @@ class JPEGImage(object):
             img.exif_orientation = 1
         img._update_thumbnail()
         return img
+
+    def reencode(self, quality=75):
+        self.data = lib.Transformation(self.data).reencode(quality)
+        return self
+    def enable_optimize(self, quality=75):
+        self.data = lib.Transformation(self.data).enable_optimize().reencode(quality)
+        return self
+
+    def enable_arithmetic(self, quality=75):
+        self.data = lib.Transformation(self.data).enable_arithmetic().reencode(quality)
+        return self
 
     def flip(self, direction):
         """ Flip the image in horizontal or vertical direction.
