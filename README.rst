@@ -82,6 +82,10 @@ Usage
     img.rotate(90).save('rotated.jpg')
     img.crop(0, 0, 100, 100).save('cropped.jpg')
 
+    # Re-encode the image
+    img.enable_optimize().reencode().save('optimized.jpg') # Optimize Huffman tables
+    img.enable_arithmetic().reencode().save('optimized_arithmetic.jpg') # Use arithmetic coding
+
     # Transformations can be chained
     data = (img.downscale(320, 240)
                 .rotate(90)

@@ -13,6 +13,8 @@ int           epeg_encode            (Epeg_Image *im);
 int           epeg_trim              (Epeg_Image *im);
 void          epeg_close             (Epeg_Image *im);
 
+void epeg_set_optimize(Epeg_Image *im, int onoff);
+void epeg_set_arithmetic(Epeg_Image *im, int onoff);
 
 enum TJXOP {
     TJXOP_NONE,
